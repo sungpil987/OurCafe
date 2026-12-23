@@ -45,10 +45,10 @@ fun MoneyDashboard13() {
         ceil(required.toDouble() / (days.toIntOrNull() ?: 1)).toLong() else null
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("MONEY · 창업 재무 대시보드", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text("기존 예산 기록을 읽어 분석합니다. 기록을 이동하거나 삭제하지 않아요.", style = MaterialTheme.typography.bodySmall)
+        Text("손익분기점 계산", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("이곳의 가정 예산은 홈의 목표 예산과 별도예요. 실제 지출만 반영해 잔액을 계산해요.", style = MaterialTheme.typography.bodySmall)
         OutlinedTextField(value = target, onValueChange = { target = it.filter(Char::isDigit) },
-            label = { Text("창업 총예산 (원)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            label = { Text("가정 예산 (원)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth())
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
