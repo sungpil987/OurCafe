@@ -43,12 +43,13 @@ private data class Tile(val icon: ImageVector, val title: String, val subtitle: 
 private fun category13(destination: String): String = when (destination) {
     "roadmap", "startupcost", "contract", "scorer", "decisions", "launch", "branding" -> "창업 준비"
     "ledger", "expenses", "moneydashboard", "profit", "menuprofit", "labor", "seats", "ingredientprices", "recipecost" -> "돈·수익"
-    "menus", "recipes", "inventory", "vendors" -> "메뉴·운영"
+    "baking", "menus", "recipes", "inventory", "vendors" -> "메뉴·운영"
     "interior", "designstudio", "properties", "locationstudio", "competitors", "quotes" -> "공간·상권"
     else -> "기록·홍보"
 }
 private val categories13 = listOf("전체", "즐겨찾기", "창업 준비", "돈·수익", "메뉴·운영", "공간·상권", "기록·홍보")
 private val tiles = listOf(
+    Tile(Icons.Outlined.Cake, "베이킹 레시피", "디저트·재료 계량·단계별 만들기", "baking"),
     Tile(Icons.Outlined.Calculate, "손익 시뮬레이터", "매출·비용·손익분기점", "profit"),
     Tile(Icons.Outlined.ReceiptLong, "지출 내역", "실제 지출 입력·수정", "ledger"),
     Tile(Icons.Outlined.Build, "추가 도구", "창업 실무 도구 모음", "extras"),
@@ -220,7 +221,7 @@ class MainActivity : ComponentActivity() {
                     val scroll = if (page == null) scrolls[tab] else detailScroll
                     Column(Modifier.fillMaxSize().padding(padding).imePadding().verticalScroll(scroll)
                         .padding(horizontal = 18.dp, vertical = 18.dp)) {
-                        if (destination != "home") {
+                        if (destination != "home" && destination != "baking") {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (page != null) IconButton(onClick = { back() }) {
                                     Icon(Icons.AutoMirrored.Outlined.ArrowBack, "뒤로")
@@ -251,6 +252,7 @@ class MainActivity : ComponentActivity() {
                                 favorites13 = if (id in favorites13) favorites13 - id else favorites13 + id
                                 save("favorite_tiles_13", favorites13)
                             }
+                            "baking" -> BakingBook(scroll) { back() }
                             "extras" -> CafeTools07()
                             "tasks", "notes", "ledger" -> RecordList(destination,
                                 when (destination) { "tasks" -> tasks; "notes" -> notes; else -> expenses },
@@ -366,7 +368,7 @@ class MainActivity : ComponentActivity() {
                                         Button(enabled = restoreConfirm && restoreDraft.isNotBlank(), onClick = {
                                             try {
                                                 val obj = JSONObject(restoreDraft)
-                                                val allowed = setOf("notes","tasks","completed","guide_completed","expenses","interior","properties","menus","schedule","task_done","favorite_tiles_13","opening_date_11","theme_mode_15")
+                                                val allowed = setOf("baking21","notes","tasks","completed","guide_completed","expenses","interior","properties","menus","schedule","task_done","favorite_tiles_13","opening_date_11","theme_mode_15")
                                                 val editor = prefs.edit()
                                                 val keys = obj.keys()
                                                 var count = 0
@@ -514,6 +516,14 @@ private fun HomePlan(date: String, completed: Set<String>, tasks: List<String>, 
                     Text("$label 추가", style = MaterialTheme.typography.labelLarge)
                 }
             }
+        }
+    }
+    Spacer(Modifier.height(10.dp))
+    Surface(onClick = { open("baking") }, color = colors.primaryContainer, shape = RoundedCornerShape(16.dp)) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.Cake, null)
+            Text("베이킹 레시피", Modifier.weight(1f).padding(start = 12.dp), fontWeight = FontWeight.Bold)
+            Icon(Icons.Outlined.ChevronRight, null)
         }
     }
     Section("남은 할 일  ${pending.size}", "전체 보기") { tab(1) }
