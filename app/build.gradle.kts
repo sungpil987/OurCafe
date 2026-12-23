@@ -15,8 +15,8 @@ android {
         applicationId = "com.ourcafe.planner"
         minSdk = 26
         targetSdk = 35
-        versionCode = 23
-        versionName = "2.0.0"
+        versionCode = 24
+        versionName = "2.1.0"
         buildConfigField("boolean", "FIREBASE_ENABLED", firebaseConfigured.toString())
     }
     signingConfigs {
